@@ -166,6 +166,7 @@ mark {background: linear-gradient(transparent 61%,var(--yellow) 61%,var(--yellow
 #claim .chrome {background: #e5f8ec}
 #sample {margin-left:auto; font-size:14px; border:2px solid; padding:1px 8px; font-weight:700; background:var(--yellow)}
 #claim .content {padding: 24px 28px 20px}
+#save-first {margin:0 0 .9em; font-size:clamp(14px,4vw,19px); font-weight:700; line-height:1.5}
 #sources {display:grid; gap:18px}
 .share {min-width:0; background:#fff; border:2px solid; box-shadow:3px 3px var(--shadow)}
 .provider, .provider h2, .pass-row, .token-row {display:flex; align-items:center; gap:10px}
@@ -456,6 +457,7 @@ html.guide-open,html.guide-open body {overflow:hidden;overscroll-behavior:none}
       <span id="sample" hidden>示例地址</span>
     </div>
     <div class="content">
+      <p id="save-first">请<mark>先保存到自己的网盘</mark>，再下载。</p>
       <div id="sources"></div>
       <template id="source-template">
         <article class="share">
@@ -671,7 +673,7 @@ function showResource() {
   byId('page-headline').textContent = '领取资源';
   byId('current').textContent = '02';
   byId('steps').setAttribute('aria-label','第 2 步，共 2 步');
-  if (resource.links.length > 1) byId('claim-heading').textContent = '任选一个网盘下载';
+  if (resource.links.length > 1) byId('claim-heading').textContent = '任选一个网盘';
   resource.links.forEach(addSource);
   if (resource.example) {
     byId('sample').hidden = false;
