@@ -260,7 +260,6 @@ body {background:#fffdf7}
 .nav {display:flex;align-items:center;max-width:var(--page);height:var(--nav);margin:0 auto}
 .back {width:48px;height:var(--nav);flex:none}
 .back svg {width:23px;height:23px}
-#open-guide {margin-left:auto;min-height:44px;padding:0 18px;font-size:15px}
 #exit-note {
   position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);
   padding:11px 17px;border-radius:9px;width:max-content;max-width:90%;font-size:14px;
@@ -362,7 +361,6 @@ html.guide-open,html.guide-open body {overflow:hidden;overscroll-behavior:none}
   <header class="topbar">
     <div class="nav">
       <button type="button" id="back" class="back" aria-label="返回上一页或关闭页面"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      <button type="button" id="open-guide" aria-haspopup="dialog">三连提示</button>
     </div>
   </header>
 <main class="landing">
@@ -727,7 +725,6 @@ function exitPage() {
 byId('back').addEventListener('click',exitPage);
 byId('go-video').addEventListener('click',exitPage);
 byId('replay').addEventListener('click',() => replay(panel));
-byId('open-guide').addEventListener('click',openGuide);
 byId('show-again').addEventListener('click',() => replay(document.querySelector('.demo-trio')));
 byId('dialog-back').addEventListener('click',closeGuide);
 byId('close-guide').addEventListener('click',closeGuide);
